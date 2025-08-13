@@ -1,0 +1,112 @@
+/*#include<stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+#include<sys/types.h>
+#include<sys/wait.h>
+#include<string.h>*/
+#include"ishell.h"
+int getargv(const char*,const char*,char***);
+int main(int argc,char* argv[]){
+	char*** argv;
+	char inbuf[MAX_BUFFER];
+	pid_t pid;
+	while(1){
+		printf("ishell>>");
+		gets(inbuf);
+		if(strcmp(inbuf,"q")==0)exit(0);
+		switch(pid=fork()){
+			case -1:
+				printf("Fork didn't worked\n");
+				break;
+			case 0:
+				if(getargv(inbuf," ",&argv)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     >0){
+					execvp(argv[0],argv);
+				}
+				break;
+			default:
+				wait(NULL);
+				break;
+		}
+	}
+	return 0;
+}
+int getargv(const char* s,const char* delims,char*** argvp){
+	int error,i,numtokens=0;
+	const char* snew;
+	char* t;
+	if((s==NULL)||(delims==NULL)||(argvp==NULL)) exit(-1);
+	*argvp=NULL;
+	snew=ststrspn(s,delims);
+	if((t=malloc(strlen(snew)+1))==NULL)return -1;
+	strcpy(t,snew);
+	if(strtok(t,delims)!=NULL){
+		for(numtokens=1; strtok(NULL,delims)!=NULL; numtokens++);
+	}
+	if((*argvp=malloc((numtokens+1)*sizeof(char*)))==NULL){
+		free(t);
+		return -1;
+	}
+	if(numtokens==0)free(t);
+	else{
+		strcpy(t,snew);
+		**argvp=strtok(t,delims);
+		for(i=1; i<numtokens; i++)*((*argvp)+i)=strtok(NULL, delims);
+	}
+	*((*argvp)+numtokens)=NULL;
+	return numtokens;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*char cmd[20];
+	char ncmd[50]="/bin/";
+	while(1){
+		printf("ishell>>");
+		gets(cmd);
+		if (strcmp(cmd, "q") == 0) {
+            		exit(0);
+        	}
+		pid_t pid;
+		switch(pid=fork()){
+			case -1:
+				printf("Fork didn't worked\n");
+				break;
+			case 0:
+				strcat(ncmd,cmd);
+				execl(ncmd,cmd,NULL);
+				break;
+			default:
+				wait(NULL);
+		}
+	}
+	return 0;
+}*/
+
